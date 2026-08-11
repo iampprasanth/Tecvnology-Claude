@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tecvnology — Unleash Your Online Potential</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-soft:#F5F8F6;
+    --glass: rgba(255,255,255,0.75);
+    --glass-strong: rgba(255,255,255,0.95);
+    --glass-border: rgba(19,32,54,0.09);
+    --green:#1E7D26;
+    --green-light:#2FA83A;
+    --blue:#1D4ED8;
+    --blue-light:#2F6FEF;
+    --violet:#7C3AED;
+    --orange:#B45309;
+    --teal:#0F8F82;
+    --text:#132036;
+    --text-muted:#5B6479;
+    --text-faint:#8A93A3;
+    --radius-lg:24px;
+    --radius-md:16px;
+    --radius-sm:10px;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; font-weight:700; letter-spacing:-0.02em; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+  section{ position:relative; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+
+  /* ambient background glow */
+  .glow{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(140px);
+    opacity:0.16;
+    pointer-events:none;
+    z-index:0;
+  }
+  .glow-a{ width:520px; height:520px; background:var(--green-light); top:-160px; left:-160px; }
+  .glow-b{ width:560px; height:560px; background:var(--blue-light); top:200px; right:-220px; }
+  .glow-c{ width:420px; height:420px; background:var(--violet); bottom:-180px; left:30%; opacity:0.10; }
+
+  /* eyebrow label */
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--green-light);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--green-light);
+  }
+
+  /* glass card base */
+  .glass{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-radius:var(--radius-lg);
+    box-shadow:0 12px 30px -18px rgba(19,32,54,0.14);
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:18px 0;
+    transition:background .3s ease, border-color .3s ease, padding .3s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--glass-border);
+    padding:14px 0;
+    box-shadow:0 4px 20px rgba(19,32,54,0.05);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:19px;
+    letter-spacing:0.02em;
+  }
+  .logo-mark{ color:var(--green); flex-shrink:0; }
+  .logo-tagline{
+    display:block;
+    font-family:'JetBrains Mono', monospace;
+    font-size:9px;
+    letter-spacing:0.14em;
+    color:var(--blue-light);
+    font-weight:500;
+    margin-top:1px;
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:36px;
+  }
+  .nav-links a{
+    font-size:14px; color:var(--text-muted);
+    transition:color .2s ease;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--text); }
+  .nav-cta{
+    padding:10px 20px;
+    border-radius:999px;
+    background:var(--green);
+    color:#fff;
+    font-size:14px;
+    font-weight:600;
+    transition:background .2s ease, transform .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{ background:var(--green-light); transform:translateY(-1px); }
+  .nav-phone{
+    display:flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--text-muted);
+    transition:color .2s ease;
+  }
+  .nav-phone:hover, .nav-phone:focus-visible{ color:var(--green-light); }
+  .nav-toggle{ display:none; background:none; border:none; color:var(--text); cursor:pointer; padding:6px; }
+  .mobile-menu{
+    display:none;
+    position:fixed; inset:0; z-index:99;
+    background:rgba(255,255,255,0.98);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:32px;
+  }
+  .mobile-menu.open{ display:flex; }
+  .mobile-menu a{ font-size:22px; font-family:'Space Grotesk',sans-serif; font-weight:600; }
+  .mobile-menu .nav-cta{ font-size:16px; padding:14px 28px; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 100px;
+    position:relative;
+    z-index:1;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(36px, 5vw, 60px);
+    line-height:1.05;
+    margin-bottom:24px;
+  }
+  .hero h1 .accent-green{ color:var(--green-light); }
+  .hero h1 .accent-blue{ color:var(--blue-light); }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--text-muted);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:44px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-size:15px; font-weight:600;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease;
+    cursor:pointer;
+  }
+  .btn-primary{ background:var(--green); color:#fff; border:1px solid var(--green); }
+  .btn-primary:hover, .btn-primary:focus-visible{ background:var(--green-light); transform:translateY(-2px); }
+  .btn-ghost{ background:transparent; color:var(--text); border:1px solid var(--glass-border); }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ border-color:var(--blue-light); color:var(--blue-light); transform:translateY(-2px); }
+
+  .hero-stats-row{ display:flex; gap:28px; flex-wrap:wrap; }
+  .hero-stat{ }
+  .hero-stat .num{ font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; }
+  .hero-stat .lbl{ font-size:12px; color:var(--text-faint); font-family:'JetBrains Mono',monospace; letter-spacing:0.04em; text-transform:uppercase; margin-top:2px; }
+
+  /* --- signature floating dashboard mockup --- */
+  .dash{
+    position:relative;
+    height:460px;
+  }
+  .dash-panel{
+    position:absolute;
+    border-radius:var(--radius-md);
+  }
+  .dash-main{
+    width:100%;
+    max-width:400px;
+    left:0; top:20px;
+    padding:22px;
+    box-shadow:0 24px 50px -20px rgba(19,32,54,0.20);
+    animation: floatY 7s ease-in-out infinite;
+  }
+  .dash-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .dash-head .title{ font-size:13px; font-weight:600; color:var(--text); }
+  .dash-head .live{ display:flex; align-items:center; gap:6px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--green-light); }
+  .live-dot{ width:6px; height:6px; border-radius:50%; background:var(--green-light); box-shadow:0 0 0 0 rgba(76,183,80,0.6); animation:pulse 2s infinite; }
+
+  .chip-row{ display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap; }
+  .chip{
+    flex:1; min-width:100px;
+    padding:12px 14px;
+    border-radius:var(--radius-sm);
+    background:var(--bg-soft);
+    border:1px solid var(--glass-border);
+  }
+  .chip .chip-num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:16px; }
+  .chip .chip-lbl{ font-size:10px; color:var(--text-faint); margin-top:2px; }
+  .chip.c-green .chip-num{ color:var(--green-light); }
+  .chip.c-blue .chip-num{ color:var(--blue-light); }
+  .chip.c-violet .chip-num{ color:var(--violet); }
+
+  .bars{ display:flex; align-items:flex-end; gap:8px; height:64px; margin-bottom:8px; }
+  .bar{ flex:1; background:linear-gradient(180deg, var(--blue-light), var(--blue)); border-radius:4px 4px 0 0; opacity:0.85; }
+  .bars-lbl{ display:flex; justify-content:space-between; font-size:9px; color:var(--text-faint); font-family:'JetBrains Mono',monospace; }
+
+  .dash-donut{
+    width:190px;
+    top:0; right:0;
+    padding:18px;
+    box-shadow:0 24px 50px -18px rgba(19,32,54,0.18);
+    animation: floatY 8s ease-in-out infinite 0.4s;
+  }
+  .donut-ring{
+    width:100px; height:100px; border-radius:50%;
+    margin:8px auto 12px;
+    background:conic-gradient(var(--green-light) 0% 92%, rgba(19,32,54,0.08) 92% 100%);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .donut-ring::after{
+    content:"";
+    width:70px; height:70px; border-radius:50%;
+    background:#FFFFFF;
+    position:absolute;
+  }
+  .donut-pct{
+    position:relative; z-index:1;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px;
+  }
+  .donut-cap{ text-align:center; font-size:11px; color:var(--text-muted); }
+
+  .dash-orders{
+    width:230px;
+    bottom:0; right:20px;
+    padding:16px;
+    box-shadow:0 24px 50px -18px rgba(19,32,54,0.18);
+    animation: floatY 9s ease-in-out infinite 0.8s;
+  }
+  .order-row{ display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid rgba(19,32,54,0.06); }
+  .order-row:last-child{ border-bottom:none; }
+  .order-dot{ width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+  .order-row .name{ font-size:11px; flex:1; color:var(--text-muted); }
+  .order-row .val{ font-size:11px; font-family:'JetBrains Mono',monospace; color:var(--text); }
+
+  @keyframes floatY{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-12px);} }
+  @keyframes pulse{ 0%{ box-shadow:0 0 0 0 rgba(76,183,80,0.5);} 70%{ box-shadow:0 0 0 8px rgba(76,183,80,0);} 100%{ box-shadow:0 0 0 0 rgba(76,183,80,0);} }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ max-width:560px; margin-bottom:56px; }
+  .sec-head h2{ font-size:clamp(28px,3.4vw,40px); }
+  .sec-head p{ color:var(--text-muted); margin-top:14px; font-size:15.5px; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ padding:120px 0 100px; position:relative; z-index:1; background:var(--bg-soft); }
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  .service-card{
+    padding:28px;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(19,32,54,0.16);
+    background:var(--glass-strong);
+    box-shadow:0 20px 40px -20px rgba(19,32,54,0.22);
+  }
+  .service-icon{
+    width:44px; height:44px;
+    border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .service-card h3{ font-size:18px; margin-bottom:8px; }
+  .service-card p{ font-size:14px; color:var(--text-muted); margin-bottom:20px; min-height:42px; }
+  .price-badge{
+    display:inline-flex; align-items:baseline; gap:4px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px; font-weight:600;
+    padding:6px 12px; border-radius:999px;
+  }
+  .price-badge .from{ font-size:9px; opacity:0.7; text-transform:uppercase; letter-spacing:0.05em; }
+
+  .icon-green{ background:rgba(30,125,38,0.12); color:var(--green); }
+  .icon-blue{ background:rgba(29,78,216,0.10); color:var(--blue); }
+  .icon-violet{ background:rgba(124,58,237,0.10); color:var(--violet); }
+  .icon-orange{ background:rgba(180,83,9,0.10); color:var(--orange); }
+  .icon-teal{ background:rgba(15,143,130,0.10); color:var(--teal); }
+  .badge-green{ background:rgba(30,125,38,0.12); color:var(--green); }
+  .badge-blue{ background:rgba(29,78,216,0.10); color:var(--blue); }
+  .badge-violet{ background:rgba(124,58,237,0.10); color:var(--violet); }
+  .badge-orange{ background:rgba(180,83,9,0.10); color:var(--orange); }
+  .badge-teal{ background:rgba(15,143,130,0.10); color:var(--teal); }
+
+  /* ---------- PROCESS ---------- */
+  .process{ padding:100px 0; position:relative; z-index:1; }
+  .process-track{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+  }
+  .process-track::before{
+    content:"";
+    position:absolute;
+    top:38px; left:6%; right:6%;
+    height:1px;
+    background:linear-gradient(90deg, var(--green-light), var(--blue-light));
+    opacity:0.4;
+    z-index:0;
+  }
+  .process-step{ position:relative; z-index:1; padding:26px 22px; }
+  .step-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:700;
+    width:36px; height:36px;
+    border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--bg);
+    border:1px solid var(--glass-border);
+    margin-bottom:18px;
+  }
+  .process-step h3{ font-size:17px; margin-bottom:8px; }
+  .process-step p{ font-size:13.5px; color:var(--text-muted); }
+
+  /* ---------- PRICING ---------- */
+  .pricing{ padding:100px 0; position:relative; z-index:1; }
+  .price-table{ overflow:hidden; }
+  .price-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 30px;
+    border-bottom:1px solid var(--glass-border);
+    transition:background .2s ease;
+  }
+  .price-row:last-child{ border-bottom:none; }
+  .price-row:hover{ background:var(--bg-soft); }
+  .price-row .svc{ display:flex; align-items:center; gap:14px; font-size:15.5px; font-weight:500; }
+  .price-row .price{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:16px; color:var(--green-light); }
+  .price-note{ margin-top:16px; font-size:12.5px; color:var(--text-faint); padding:0 30px; }
+
+  /* ---------- WHY ---------- */
+  .why{ padding:100px 0; position:relative; z-index:1; background:var(--bg-soft); }
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .why-card{ padding:28px 24px; }
+  .why-card .why-num{ font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin-bottom:12px; }
+  .why-card h4{ font-size:15px; margin-bottom:8px; }
+  .why-card p{ font-size:13px; color:var(--text-muted); }
+
+  /* ---------- WHO ---------- */
+  .who{ padding:100px 0 120px; position:relative; z-index:1; }
+  .tag-cloud{ display:flex; flex-wrap:wrap; gap:12px; }
+  .tag-pill{
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:13.5px;
+    color:var(--text-muted);
+    background:var(--bg-soft);
+    border:1px solid var(--glass-border);
+    transition:color .2s ease, border-color .2s ease;
+  }
+  .tag-pill:hover{ color:var(--text); border-color:var(--blue-light); }
+
+  /* ---------- CTA ---------- */
+  .cta{ padding:110px 0 130px; position:relative; z-index:1; text-align:center; }
+  .cta-box{ padding:70px 40px; }
+  .cta h2{ font-size:clamp(28px,4vw,44px); margin-bottom:18px; }
+  .cta p{ color:var(--text-muted); max-width:480px; margin:0 auto 36px; }
+  .cta-hint{ margin-top:14px; font-size:12px; color:var(--text-faint); font-family:'JetBrains Mono',monospace; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:40px 0; border-top:1px solid var(--glass-border); position:relative; z-index:1; }
+  .footer-inner{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+  .footer-copy{ font-size:12.5px; color:var(--text-faint); }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--blue-light); outline-offset:3px; border-radius:6px; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .dash{ height:400px; margin-top:20px; }
+    .service-grid{ grid-template-columns:repeat(2,1fr); }
+    .process-track{ grid-template-columns:repeat(2,1fr); }
+    .process-track::before{ display:none; }
+    .why-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width: 700px){
+    .nav-links{ display:none; }
+    .nav-toggle{ display:block; }
+    .wrap{ padding:0 20px; }
+    .hero{ padding:140px 0 70px; }
+    .service-grid{ grid-template-columns:1fr; }
+    .process-track{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .price-row{ padding:18px 20px; }
+    .price-note{ padding:0 20px; }
+    .cta-box{ padding:50px 24px; }
+    .dash-donut, .dash-orders{ position:static; margin-top:16px; width:100%; }
+    .dash{ height:auto; }
+    .dash-main{ max-width:100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+<div class="glow glow-c"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <svg class="logo-mark" width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M8 12l3-3 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TECVNOLOGY<span class="logo-tagline">UNLEASH YOUR ONLINE POTENTIAL</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#why">Why Us</a>
+      <a href="tel:+919787561640" class="nav-phone" aria-label="Call Tecvnology">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.78.68 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.25a2 2 0 0 1 2.11-.45c.84.33 1.72.56 2.62.68A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        +91 97875 61640
+      </a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#why">Why Us</a>
+  <a href="tel:+919787561640" style="font-size:17px; font-family:'JetBrains Mono',monospace; color:var(--green-light);">+91 97875 61640</a>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Digital Marketing · Creative Content · Business Growth</div>
+      <h1>Unleash your <span class="accent-green">online potential</span>, one campaign at a <span class="accent-blue">time</span>.</h1>
+      <p class="lead">10+ years helping small and growing businesses build a digital presence that actually brings in customers — AI videos, scroll-stopping creatives, and ad campaigns that convert.</p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">Start Your Project →</a>
+        <a href="#services" class="btn btn-ghost">See What We Do</a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="hero-stat"><div class="num" data-count="10" data-suffix="+">0</div><div class="lbl">Years Experience</div></div>
+        <div class="hero-stat"><div class="num" data-count="1" data-suffix="Cr+">0</div><div class="lbl">Meta Ad Spend</div></div>
+        <div class="hero-stat"><div class="num" data-count="1000" data-suffix="+">0</div><div class="lbl">Creative Projects</div></div>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="dash-panel dash-main glass">
+        <div class="dash-head">
+          <span class="title">Tecvnology · Growth Panel</span>
+          <span class="live"><span class="live-dot"></span>LIVE</span>
+        </div>
+        <div class="chip-row">
+          <div class="chip c-green"><div class="chip-num">₹1Cr+</div><div class="chip-lbl">Ad Spend Managed</div></div>
+          <div class="chip c-blue"><div class="chip-num">1000+</div><div class="chip-lbl">Projects Delivered</div></div>
+          <div class="chip c-violet"><div class="chip-num">10+</div><div class="chip-lbl">Years Running</div></div>
+        </div>
+        <div class="bars" aria-hidden="true">
+          <div class="bar" style="height:38%"></div>
+          <div class="bar" style="height:62%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:80%"></div>
+          <div class="bar" style="height:56%"></div>
+          <div class="bar" style="height:70%"></div>
+          <div class="bar" style="height:44%"></div>
+        </div>
+        <div class="bars-lbl"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+      </div>
+
+      <div class="dash-panel dash-donut glass">
+        <div class="dash-head"><span class="title" style="font-size:11px;">Retention</span></div>
+        <div class="donut-ring"><span class="donut-pct">92%</span></div>
+        <div class="donut-cap">Clients who renew</div>
+      </div>
+
+      <div class="dash-panel dash-orders glass">
+        <div class="dash-head"><span class="title" style="font-size:11px;">Active Campaigns</span></div>
+        <div class="order-row"><span class="order-dot" style="background:var(--green-light)"></span><span class="name">Meta Ads — Lead Gen</span><span class="val">Scaling</span></div>
+        <div class="order-row"><span class="order-dot" style="background:var(--blue-light)"></span><span class="name">Google Search Ads</span><span class="val">Optimizing</span></div>
+        <div class="order-row"><span class="order-dot" style="background:var(--violet)"></span><span class="name">Poster Series — 20pk</span><span class="val">In Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What We Do</div>
+      <h2>Five ways we grow your brand</h2>
+      <p>From the first scroll-stopping post to the ad campaign that fills your enquiry list — creative and marketing, under one roof.</p>
+    </div>
+    <div class="service-grid">
+
+      <div class="service-card glass">
+        <div class="service-icon icon-green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>AI &amp; Voice-Over Videos</h3>
+        <p>Promotional videos, product explainers, and reels — scripted, voiced, and produced with AI.</p>
+        <span class="price-badge badge-green"><span class="from">From</span> ₹999</span>
+      </div>
+
+      <div class="service-card glass">
+        <div class="service-icon icon-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Social Media Posters</h3>
+        <p>20 professional, on-brand posters a month — festival creatives, promos, and product posts.</p>
+        <span class="price-badge badge-blue"><span class="from">20 Posters</span> ₹1,499</span>
+      </div>
+
+      <div class="service-card glass">
+        <div class="service-icon icon-violet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg>
+        </div>
+        <h3>Meta Ads Management</h3>
+        <p>₹1Cr+ in managed ad spend — lead gen, WhatsApp, and conversion campaigns that scale.</p>
+        <span class="price-badge badge-violet"><span class="from">From</span> ₹6,499/mo</span>
+      </div>
+
+      <div class="service-card glass">
+        <div class="service-icon icon-orange">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Google Ads Management</h3>
+        <p>Search ads that put you in front of people already looking for what you sell.</p>
+        <span class="price-badge badge-orange"><span class="from">From</span> ₹7,999/mo</span>
+      </div>
+
+      <div class="service-card glass">
+        <div class="service-icon icon-teal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.5 3.8 6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-6-3.8-9s1.3-6.5 3.8-9z" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h3>Website Development</h3>
+        <p>Fast, mobile-responsive business sites and landing pages built to turn visits into enquiries.</p>
+        <span class="price-badge badge-teal"><span class="from">From</span> ₹4,999</span>
+      </div>
+
+      <div class="service-card glass" style="display:flex; flex-direction:column; justify-content:center; align-items:flex-start;">
+        <h3 style="margin-bottom:10px;">Not sure where to start?</h3>
+        <p style="margin-bottom:20px;">Tell us about your business — we'll suggest the right mix of creative and ads for your budget.</p>
+        <a href="#contact" class="btn btn-ghost" style="padding:10px 20px; font-size:13.5px;">Talk to Us →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">How We Work</div>
+      <h2>From idea to customer</h2>
+      <p>Every project moves through the same four stages — so you always know what's happening and why.</p>
+    </div>
+    <div class="process-track">
+      <div class="process-step glass">
+        <div class="step-num">01</div>
+        <h3>Create</h3>
+        <p>Engaging posters, videos, and digital content built around your business.</p>
+      </div>
+      <div class="process-step glass">
+        <div class="step-num">02</div>
+        <h3>Reach</h3>
+        <p>Meta &amp; Google Ads put that content in front of the right audience.</p>
+      </div>
+      <div class="process-step glass">
+        <div class="step-num">03</div>
+        <h3>Convert</h3>
+        <p>Websites and landing pages designed to turn attention into enquiries.</p>
+      </div>
+      <div class="process-step glass">
+        <div class="step-num">04</div>
+        <h3>Grow</h3>
+        <p>We keep refining creative and campaigns as your business grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple, transparent starting prices</h2>
+      <p>Budget-friendly packages built for startups, small businesses, and growing brands.</p>
+    </div>
+    <div class="price-table glass">
+      <div class="price-row">
+        <span class="svc">🎬 AI / Voice-Over Videos</span>
+        <span class="price">₹999</span>
+      </div>
+      <div class="price-row">
+        <span class="svc">🎨 20 Social Media Posters</span>
+        <span class="price">₹1,499</span>
+      </div>
+      <div class="price-row">
+        <span class="svc">📈 Meta Ads Management</span>
+        <span class="price">₹6,499/month</span>
+      </div>
+      <div class="price-row">
+        <span class="svc">🔎 Google Ads Management</span>
+        <span class="price">₹7,999/month</span>
+      </div>
+      <div class="price-row">
+        <span class="svc">🌐 Website Development</span>
+        <span class="price">₹4,999</span>
+      </div>
+    </div>
+    <p class="price-note">*Terms, deliverables, and pricing may vary based on project requirements. Ad budget is separate for Meta &amp; Google Ads.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why Choose Tecvnology</div>
+      <h2>Built for businesses, not big-agency budgets</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card glass">
+        <div class="why-num" style="color:var(--green-light);">10+</div>
+        <h4>Years of Experience</h4>
+        <p>Over a decade in digital marketing and creative services.</p>
+      </div>
+      <div class="why-card glass">
+        <div class="why-num" style="color:var(--blue-light);">₹1Cr+</div>
+        <h4>Meta Ad Spend</h4>
+        <p>Practical knowledge of targeting, testing, and optimization.</p>
+      </div>
+      <div class="why-card glass">
+        <div class="why-num" style="color:var(--violet);">₹</div>
+        <h4>Affordable Solutions</h4>
+        <p>Budget-friendly packages for local and growing businesses.</p>
+      </div>
+      <div class="why-card glass">
+        <div class="why-num" style="color:var(--orange);">1</div>
+        <h4>Creative + Marketing</h4>
+        <p>Posters, videos, ads, and websites — one partner, one roof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE WORK WITH -->
+<section class="who" id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Who We Work With</div>
+      <h2>Businesses like yours</h2>
+    </div>
+    <div class="tag-cloud">
+      <span class="tag-pill">Startups</span>
+      <span class="tag-pill">Small Businesses</span>
+      <span class="tag-pill">Local Businesses</span>
+      <span class="tag-pill">Retailers</span>
+      <span class="tag-pill">Manufacturers</span>
+      <span class="tag-pill">Service Providers</span>
+      <span class="tag-pill">Professionals</span>
+      <span class="tag-pill">Clinics</span>
+      <span class="tag-pill">Educational Institutions</span>
+      <span class="tag-pill">Real Estate</span>
+      <span class="tag-pill">Restaurants</span>
+      <span class="tag-pill">E-commerce Brands</span>
+      <span class="tag-pill">Growing Companies</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box glass">
+      <div class="eyebrow" style="justify-content:center;">Let's Grow Your Business Online</div>
+      <h2>Let's build your digital growth story.</h2>
+      <p>Your business deserves more than just a social media page. Build your brand, reach more people, and generate more enquiries.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <a href="tel:+919787561640" class="btn btn-primary">Call +91 97875 61640</a>
+        <a href="#" class="btn btn-ghost">Send a Message →</a>
+      </div>
+      <div class="cta-hint">// connect "Send a Message" to your contact form or WhatsApp link</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo" style="font-size:15px;">
+      <svg class="logo-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9 21h6M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M8 12l3-3 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>TECVNOLOGY</span>
+    </div>
+    <div class="footer-copy">© 2026 Tecvnology. Digital Marketing &amp; Creative Solutions. &nbsp;·&nbsp; <a href="tel:+919787561640" style="color:var(--text-muted);">+91 97875 61640</a></div>
+  </div>
+</footer>
+
+<script>
+  // nav glass-on-scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // mobile menu
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+  menu.addEventListener('click', (e) => {
+    if (e.target === menu || e.target.tagName === 'A') menu.classList.remove('open');
+  });
+
+  // count-up stats
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counters = document.querySelectorAll('.num[data-count]');
+  const animateCount = (el) => {
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const suffix = el.getAttribute('data-suffix') || '';
+    if (reduceMotion) { el.textContent = target + suffix; return; }
+    let cur = 0;
+    const dur = 1200;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / dur, 1);
+      cur = Math.floor(p * target);
+      el.textContent = cur + suffix;
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    };
+    requestAnimationFrame(step);
+  };
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => obs.observe(c));
+</script>
+
+</body>
+</html>
